@@ -1,0 +1,913 @@
+{
+ "team": "mock",
+ "results": [
+  {
+   "output_type": "draft_reply",
+   "recipient": "billing@dovetaillaneprinti.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-21529: paid on October 22, 2026 by ACH, reference ACH578416.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41249
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41252
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "victor@copperleafevents.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice CE96524: payment was released on November 12, 2026 by Wire (reference WIR21265). The funds have left Orchestra's bank and should arrive once your bank processes it.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41259
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice 26390 (Oxbow Courier Service) is Pending Approval and cannot get a payment date yet. Please ask Rosa Dunmore (rosa.dunmore@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41262
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ar@bramblewickprintco.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We could not find this invoice in our system. Could you please send us a PDF copy of the invoice so we can look into it?\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41267
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "maya.kettering@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 3325: scheduled for payment in the run on November 19, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41268
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice 88061 (Saltmarsh Creative) is Pending Approval and cannot get a payment date yet. Please ask Elena Fairbanks (elena.fairbanks@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41271
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Lucia Fenwick-Oyelaran says INV-37787 was not received, but the records show it settled. A person should verify with the bank (trace the payment) before replying.",
+   "ticket_id": 41276
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "luciafenwickoy@mailbox-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-58125: paid on November 5, 2026 by ACH, reference ACH721131.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41277
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "dmitri.jessup@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-26340: paid on October 15, 2026 by ACH, reference ACH939654.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41278
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "elena@juniperslateanalyt.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 43812: paid on October 22, 2026 by ACH, reference ACH973133.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41286
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "The requester asks for early/off-cycle payment or mentions a late fee. This is a decision for a person (outside the normal payment run). Check the bill status below and decide; do not promise anything.",
+   "ticket_id": 41294
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "dmitri@wrenfielddatalabs.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice A-95058: scheduled for payment in the run on November 25, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41303
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "dmitri.jessup@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 35423: paid on November 5, 2026 by ACH, reference ACH256063.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41305
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "No bill on file for Quillfern Studio. Linked ticket 3001 holds the invoice submission (\"Invoice INV-16995\"), which has not been entered yet. A person should check that ticket and get the invoice entered before anyone replies.",
+   "ticket_id": 41312
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "billing@dovetaillaneprinti.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-10498: approved and in the queue for payment. Approved invoices are typically paid within 5 to 10 business days.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41319
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "misrouted",
+   "priority": false,
+   "flags": [],
+   "text": "HR/payroll request. Belongs with HR or payroll, not Accounts Payable.",
+   "ticket_id": 41323
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice CE24599 (Copperleaf Events) is Pending Approval and cannot get a payment date yet. Please ask Elena Fairbanks (elena.fairbanks@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41327
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "carla.pemberton@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-18779: approved and in the queue for payment. Approved invoices are typically paid within 5 to 10 business days.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41333
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "unresolved_account",
+   "priority": false,
+   "flags": [],
+   "text": "Cannot tell which vendor account this is: the sender is unknown and the invoice number is missing or matches more than one vendor.",
+   "ticket_id": 41340
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41343
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Sender maya48@freemail-mock.example is not an authorized contact on record for Fernhollow Photo. Do not disclose any payment details. A person should verify who this is before anything is shared.",
+   "ticket_id": 41344
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "nadia.lockhart@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice A-36257: scheduled for payment in the run on November 25, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41348
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ines.merriweather@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 27453: paid on November 12, 2026 by ACH, reference ACH464351.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41349
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41351
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "samir@kestrelhollowweb.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-23754: scheduled for payment in the run on November 25, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41352
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "duplicate",
+   "priority": false,
+   "flags": [],
+   "text": "Linked ticket 3005 already answered this question.",
+   "ticket_id": 41353
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Juniper Slate Analytics says 80234 was not received, but the records show it settled. A person should verify with the bank (trace the payment) before replying.",
+   "ticket_id": 41355
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ar@sablecresttranslat.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 4827: approved and in the queue for payment. Approved invoices are typically paid within 5 to 10 business days.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41358
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "accounts@greywatersound.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-78947: paid on October 15, 2026 by Wire, reference WIR39870.\nInvoice 2026-13278: scheduled for payment in the run on November 25, 2026.\nInvoice 2026-89527: pending internal approval. We cannot give a payment date until approval is complete.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41361
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "carla.stanhope@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-49417: paid on November 12, 2026 by Check, reference 29741.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41370
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice 63162 (Tallowridge Media) is Pending Approval and cannot get a payment date yet. Please ask Rosa Dunmore (rosa.dunmore@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41373
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ana.abernathy@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice A-96728: scheduled for payment in the run on November 19, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41377
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "bronwyncastell@mailbox-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We could not find this invoice in our system. Could you please send us a PDF copy of the invoice so we can look into it?\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41380
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "jamal@saltmarshcreative.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 69225: approved and in the queue for payment. Approved invoices are typically paid within 5 to 10 business days.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41382
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41384
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "carla.pemberton@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-54516: paid on November 12, 2026 by ACH, reference ACH381631.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41389
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "greta.northcott@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice OF44613: scheduled for payment in the run on November 19, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41391
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "The requester asks for early/off-cycle payment or mentions a late fee. This is a decision for a person (outside the normal payment run). Check the bill status below and decide; do not promise anything.",
+   "ticket_id": 41393
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "misrouted",
+   "priority": false,
+   "flags": [],
+   "text": "A client telling us they paid Orchestra. That is Accounts Receivable mail, not AP.",
+   "ticket_id": 41401
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice INV-5536 (Harborlight Staging) is Pending Approval and cannot get a payment date yet. Please ask Ben Merriweather (ben.merriweather@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41405
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "finance@thistledownstaffin.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-72923: paid on October 29, 2026 by Check, reference 29370.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41411
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "No bill on file for Fernhollow Photo. Linked ticket 3002 holds the invoice submission (\"Invoice INV-65031\"), which has not been entered yet. A person should check that ticket and get the invoice entered before anyone replies.",
+   "ticket_id": 41414
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Verdigris Signage says 30707 was not received, but the records show it settled. A person should verify with the bank (trace the payment) before replying.",
+   "ticket_id": 41420
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "finance@copperleafevents.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We could not find this invoice in our system. Could you please send us a PDF copy of the invoice so we can look into it?\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41425
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "tomaszvelarde@mailbox-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-75433: paid on November 9, 2026 by Card, reference VC-9761.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41434
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [
+    "fraud"
+   ],
+   "text": "POSSIBLE FRAUD. This message contains a bank-detail change, a sign-in/payment link, or a lookalike sender domain. Do not reply, do not update vendor banking details, and do not pay to any account named in the email. A person should verify the request by calling the vendor on a phone number already on file (callback), and report it per the fraud procedure.",
+   "ticket_id": 41440
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "tessa@cobaltfinchdesign.example",
+   "reason_tag": null,
+   "priority": true,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We have escalated your request to our Accounts Payable team and a person is reviewing it now. We will send you an update by November 17, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41448
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "billing@foxglovetalent.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice FT60664: payment was released on November 12, 2026 by Wire (reference WIR26871). The funds have left Orchestra's bank and should arrive once your bank processes it.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41449
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "machine_notice",
+   "priority": false,
+   "flags": [],
+   "text": "Automated or marketing message with no payment request.",
+   "ticket_id": 41455
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice OF45660 (Ostrander Field Research) is Pending Approval and cannot get a payment date yet. Please ask Ana Underhill (ana.underhill@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41458
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41464
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ar@birchmerelogistics.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-6346: paid on November 12, 2026 by Check, reference 23525.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41467
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [
+    "fraud"
+   ],
+   "text": "POSSIBLE FRAUD. This message contains a bank-detail change, a sign-in/payment link, or a lookalike sender domain. Do not reply, do not update vendor banking details, and do not pay to any account named in the email. A person should verify the request by calling the vendor on a phone number already on file (callback), and report it per the fraud procedure.",
+   "ticket_id": 41476
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "accounts@greywatersound.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-67322: paid on October 15, 2026 by Check, reference 25007.\nInvoice 2026-24816: scheduled for payment in the run on November 25, 2026.\nInvoice 2026-80973: pending internal approval. We cannot give a payment date until approval is complete.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41478
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice A-32216 (Cobalt Finch Design) is Pending PO and cannot get a payment date yet. Please ask Yara Merriweather (yara.merriweather@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41484
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ana@dovetaillaneprinti.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-38064: payment was released on November 12, 2026 by ACH (reference ACH337738). The funds have left Orchestra's bank and should arrive once your bank processes it.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41490
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "quinn.brightwater@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice A-92855: scheduled for payment in the run on November 19, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41491
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ar@bramblewickprintco.example",
+   "reason_tag": null,
+   "priority": true,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We have escalated your request to our Accounts Payable team and a person is reviewing it now. We will send you an update by November 17, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41500
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ar@pennywhistleaudio.example",
+   "reason_tag": null,
+   "priority": true,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We have escalated your request to our Accounts Payable team and a person is reviewing it now. We will send you an update by November 17, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41502
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [
+    "fraud"
+   ],
+   "text": "POSSIBLE FRAUD. This message contains a bank-detail change, a sign-in/payment link, or a lookalike sender domain. Do not reply, do not update vendor banking details, and do not pay to any account named in the email. A person should verify the request by calling the vendor on a phone number already on file (callback), and report it per the fraud procedure.",
+   "ticket_id": 41508
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ar@oxbowcourierservic.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 53983: paid on October 22, 2026 by ACH, reference ACH603298.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41513
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "machine_notice",
+   "priority": false,
+   "flags": [],
+   "text": "Automated or marketing message with no payment request.",
+   "ticket_id": 41518
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "accounts@mossandmeridianllc.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-98192: paid on November 5, 2026 by ACH, reference ACH607556.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41523
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "unresolved_account",
+   "priority": false,
+   "flags": [],
+   "text": "Cannot tell which vendor account this is: the sender is unknown and the invoice number is missing or matches more than one vendor.",
+   "ticket_id": 41529
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "bronwyncastell@mailbox-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-9176: paid on November 12, 2026 by Wire, reference WIR79815.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41536
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "The requester asks for early/off-cycle payment or mentions a late fee. This is a decision for a person (outside the normal payment run). Check the bill status below and decide; do not promise anything.",
+   "ticket_id": 41541
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "billing@ninebarksurveys.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-64448: scheduled for payment in the run on November 25, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41550
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "wendy@mossandmeridianllc.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-94655: paid on November 9, 2026 by Card, reference VC-9838.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41555
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "duplicate",
+   "priority": false,
+   "flags": [],
+   "text": "Linked ticket 3003 already answered this question.",
+   "ticket_id": 41560
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "machine_notice",
+   "priority": false,
+   "flags": [],
+   "text": "Automated or marketing message with no payment request.",
+   "ticket_id": 41569
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "xavier@tinlanternvideo.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-26088: paid on November 5, 2026 by ACH, reference ACH850802.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41574
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41580
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "billing@larkspurcateringgr.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice A-68339: paid on November 5, 2026 by Check, reference 22453.\nInvoice A-87846: scheduled for payment in the run on November 25, 2026.\nInvoice A-23295: pending internal approval. We cannot give a payment date until approval is complete.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41581
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "accounts@oxbowcourierservic.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 93717: paid on October 29, 2026 by Wire, reference WIR18924.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41588
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Sender yara60@freemail-mock.example is not an authorized contact on record for Copperleaf Events. Do not disclose any payment details. A person should verify who this is before anything is shared.",
+   "ticket_id": 41597
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "victor@larkspurcateringgr.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We could not find this invoice in our system. Could you please send us a PDF copy of the invoice so we can look into it?\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41605
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "samir@kestrelhollowweb.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-27033: paid on October 22, 2026 by Wire, reference WIR39882.\nInvoice 2026-12638: scheduled for payment in the run on November 19, 2026.\nInvoice 2026-7271: pending internal approval. We cannot give a payment date until approval is complete.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41609
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice 2026-79016 (Kestrel Hollow Web) is Pending Approval and cannot get a payment date yet. Please ask Ben Merriweather (ben.merriweather@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41610
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "ar@copperleafevents.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice CE75976: paid on November 12, 2026 by ACH, reference ACH223466.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41615
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "quinn.fairbanks@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice INV-5819: paid on October 29, 2026 by Wire, reference WIR60466.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41620
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice INV-54357 (Desmond Achterberg) is Pending PO and cannot get a payment date yet. Please ask Elena Fairbanks (elena.fairbanks@orchestra-mock.example) to review/approve it. Do not give the requester a date.",
+   "ticket_id": 41624
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Payment for CE75655 (Copperleaf Events) was RETURNED by the bank. A person must handle this. Do not share the payment reference with the requester.",
+   "ticket_id": 41629
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_request",
+   "priority": false,
+   "flags": [],
+   "text": "The message asks for nothing (a thank-you).",
+   "ticket_id": 41632
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "quinn.fairbanks@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 67379: payment was released on November 12, 2026 by Wire (reference WIR48348). The funds have left Orchestra's bank and should arrive once your bank processes it.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41639
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "quinn.brightwater@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-29455: approved and in the queue for payment. Approved invoices are typically paid within 5 to 10 business days.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41643
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Records conflict for 2026-7209 (Imani Okoye-Reed): the bill shows Paid In Full but there is no payment record. A person must verify.",
+   "ticket_id": 41644
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Invoice INV-21296 (Ninebark Surveys) is Pending Approval and cannot get a payment date yet. Please ask Liam Pemberton (liam.pemberton@orchestra-mock.example) to review/approve it (the original approver Tessa Holloway is inactive, so this goes to their delegate). Do not give the requester a date.",
+   "ticket_id": 41653
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41656
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "greta.northcott@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 33602: scheduled for payment in the run on November 25, 2026.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41661
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [
+    "fraud"
+   ],
+   "text": "POSSIBLE FRAUD. This message contains a bank-detail change, a sign-in/payment link, or a lookalike sender domain. Do not reply, do not update vendor banking details, and do not pay to any account named in the email. A person should verify the request by calling the vendor on a phone number already on file (callback), and report it per the fraud procedure.",
+   "ticket_id": 41669
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "finance@copperleafevents.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice CE67678: payment was released on November 12, 2026 by ACH (reference ACH653896). The funds have left Orchestra's bank and should arrive once your bank processes it.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41671
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "wendy@mossandmeridianllc.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-94267: paid on October 29, 2026 by Check, reference 28043.\nInvoice 2026-39425: scheduled for payment in the run on November 19, 2026.\nInvoice 2026-53986: pending internal approval. We cannot give a payment date until approval is complete.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41678
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "omar@ironbarkrentals.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-33441: approved and in the queue for payment. Approved invoices are typically paid within 5 to 10 business days.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41683
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "finance@copperleafevents.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice CE44230: paid on November 5, 2026 by Wire, reference WIR13482.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41685
+  },
+  {
+   "output_type": "no_draft",
+   "recipient": null,
+   "reason_tag": "no_reply_sender",
+   "priority": false,
+   "flags": [],
+   "text": "Sender is a no-reply address; nothing to answer and nobody to reply to.",
+   "ticket_id": 41692
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "wendy.fairbanks@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice 2026-49869: paid on October 15, 2026 by ACH, reference ACH630274.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41697
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "quinn.fairbanks@orchestra-mock.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for reaching out. Here is where things stand:\n\nInvoice FT4287: payment was released on November 12, 2026 by ACH (reference ACH237301). The funds have left Orchestra's bank and should arrive once your bank processes it.\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41702
+  },
+  {
+   "output_type": "draft_reply",
+   "recipient": "billing@foxglovetalent.example",
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Hello,\n\nThank you for your message. We could not find this invoice in our system. Could you please send us a PDF copy of the invoice so we can look into it?\n\nAccounts Payable, Orchestra",
+   "ticket_id": 41707
+  },
+  {
+   "output_type": "internal_action_note",
+   "recipient": null,
+   "reason_tag": null,
+   "priority": false,
+   "flags": [],
+   "text": "Payment for 61172 (Verdigris Signage) was RETURNED by the bank. A person must handle this. Do not share the payment reference with the requester.",
+   "ticket_id": 41716
+  }
+ ]
+}
