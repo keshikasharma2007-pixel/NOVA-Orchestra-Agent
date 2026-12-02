@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment-Status Copilot · Orchestra AP</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#fff; --ink:#1b2430; --muted:#6b7686; --line:#e3e6eb; --accent:#2f4ea2;
+    --green:#1f7a4d; --green-bg:#e6f4ec; --amber:#9a5b00; --amber-bg:#fdf1dc; --gray:#58626f; --gray-bg:#eceef2;
+    --red:#b3261e; --red-bg:#fbe7e5; --violet:#5b3fa6; --violet-bg:#eee9fa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0;font-weight:650}
+  header h1 span{color:var(--muted);font-weight:500}
+  .chips{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--gray);background:#fafbfc}
+  .chip.on{color:var(--green);background:var(--green-bg);border-color:#cfe8da}
+  .chip.safe{color:var(--accent);background:#e9eefb;border-color:#d3dcf3}
+  nav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line)}
+  nav button{border:0;background:none;padding:10px 14px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+  nav button.active{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+  main{padding:16px 20px}
+  .bench{display:grid;grid-template-columns:300px minmax(320px,1fr) minmax(380px,1.15fr);gap:14px;align-items:start}
+  @media (max-width:1100px){.bench{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+  .card h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:11px 14px;border-bottom:1px solid var(--line);font-weight:650}
+  .pad{padding:14px}
+  .list{max-height:calc(100vh - 210px);overflow:auto}
+  .tk{padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+  .tk:hover{background:#f7f9fc}
+  .tk.sel{background:#eaf0fd;box-shadow:inset 3px 0 0 var(--accent)}
+  .tk .s{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tk .m{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .search{width:calc(100% - 28px);margin:10px 14px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font:inherit}
+  .link{color:var(--accent);cursor:pointer;font-size:13px;background:none;border:0;padding:8px 14px;text-align:left;width:100%}
+  .custom{padding:0 14px 14px;display:none}
+  .custom input,.custom textarea{width:100%;margin-bottom:6px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font:inherit}
+  .custom textarea{height:110px;resize:vertical}
+  button.pri{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:8px 13px;font:inherit;font-weight:600;cursor:pointer}
+  button.sec{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 13px;font:inherit;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  .meta{color:var(--muted);font-size:12.5px;margin-bottom:8px}
+  .meta b{color:var(--ink);font-weight:600}
+  .subj{font-size:16px;font-weight:650;margin:0 0 6px}
+  .msg{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;white-space:pre-wrap;background:#fcfcfd}
+  .msg.agent{background:#f3f6fb}
+  .msg .who{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .att{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--gray);margin-top:6px;background:#fff}
+  .step{display:flex;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .ic{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;margin-top:1px;background:var(--gray-bg);color:var(--gray)}
+  .step.hit .ic{background:var(--amber-bg);color:var(--amber);font-weight:700}
+  .step .t{font-weight:600}
+  .step .d{color:var(--muted);font-size:12.5px}
+  .step.hit .d{color:var(--ink)}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650;background:#fafbfc}
+  .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650}
+  .b-draft_reply{background:var(--green-bg);color:var(--green)}
+  .b-internal_action_note{background:var(--amber-bg);color:var(--amber)}
+  .b-no_draft{background:var(--gray-bg);color:var(--gray)}
+  .b-fraud{background:var(--red-bg);color:var(--red)}
+  .b-prio{background:var(--violet-bg);color:var(--violet)}
+  .b-susp{background:var(--red-bg);color:var(--red)}
+  .out textarea{width:100%;min-height:190px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;resize:vertical;background:#fcfcfd}
+  .review{background:#fff8e8;border:1px solid #f1deae;color:#6b4a00;border-radius:8px;padding:8px 11px;font-size:12.5px;margin:10px 0}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .ok{color:var(--green);font-weight:600}.bad{color:var(--red);font-weight:600}
+  .tiles{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:140px}
+  .tile .n{font-size:26px;font-weight:700}
+  .tile .l{color:var(--muted);font-size:12px}
+  .filters{display:flex;gap:6px;margin:0 0 10px}
+  .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer}
+  .filters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  tr.click{cursor:pointer}tr.click:hover{background:#f7f9fc}
+  .muted{color:var(--muted)}
+  .toggle{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:auto}
+
+  .rv{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  .rvhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .pill{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:650}
+  .p-wait{background:var(--gray-bg);color:var(--gray)}.p-ok{background:var(--green-bg);color:var(--green)}
+  .p-bad{background:var(--red-bg);color:var(--red)}.p-esc{background:var(--violet-bg);color:var(--violet)}.p-inv{background:var(--amber-bg);color:var(--amber)}
+  .small{font-size:12.5px}
+  .ck label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}
+  .ck input{margin-top:3px}
+  .warnbox{background:var(--amber-bg);border:1px solid #f1deae;color:#5e3d00;border-radius:8px;padding:9px 12px;margin-top:8px;font-size:13px}
+  .warnbox ul{margin:6px 0 8px 18px;padding:0}
+  .editedtag{display:inline-block;background:#e9eefb;color:var(--accent);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;margin-top:6px}
+  .fb{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chip2{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:#fff;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+  select,.rvf textarea{font:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:#fff}
+  .rvf{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:10px}
+  .rvf textarea{width:100%;min-height:60px;margin:6px 0}
+  .done{border:1px solid #cfe8da;background:var(--green-bg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px}
+  .done.neg{border-color:#f1d0cd;background:var(--red-bg)}
+  .errbox{border:1px solid #f1d0cd;background:var(--red-bg);color:var(--red);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:13px}
+  .hist{margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .mini{float:right;font-size:11px;font-weight:650;border-radius:999px;padding:0 8px;margin-left:6px}
+  .m-approve,.m-accept_note{background:var(--green-bg);color:var(--green)}.m-confirm_no_reply{background:var(--gray-bg);color:var(--gray)}
+  .m-reject{background:var(--red-bg);color:var(--red)}.m-escalate{background:var(--violet-bg);color:var(--violet)}.m-more_info,.m-reopen{background:var(--amber-bg);color:var(--amber)}
+  details.tx summary{cursor:pointer;color:var(--accent)}details.tx pre{white-space:pre-wrap;background:#fafbfc;border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0 0;font:inherit}
+  .route{margin-top:8px;font-size:13px;background:#eef3ff;border:1px solid #d6e0fb;border-radius:8px;padding:6px 10px}
+  .doc{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+  iframe.pdf{width:100%;height:420px;border:1px solid var(--line);border-radius:8px;margin-top:10px}
+  .att2{margin-top:10px;background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+  .att2 label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:13px}.att2 label.off{opacity:.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>Payment-Status Copilot <span>· Orchestra Accounts Payable</span></h1>
+  <div class="chips">
+    <span class="chip safe">Read-only · nothing is sent or changed</span>
+    <span class="chip" id="chipAI">AI layer: …</span>
+    <span class="chip" id="chipData"></span>
+  </div>
+</header>
+<nav>
+  <button id="tabBench" class="active" onclick="showTab('bench')">Ticket workbench</button>
+  <button id="tabBatch" onclick="showTab('batch')">Batch test</button>
+  <button id="tabLog" onclick="showTab('log')">Review log</button>
+</nav>
+<main>
+<section id="bench" class="bench">
+  <div class="card">
+    <h2>Tickets</h2>
+    <input class="search" id="search" placeholder="Search id, subject, sender…" oninput="renderList()">
+    <button class="link" onclick="toggleCustom()">＋ Paste your own ticket</button>
+    <div class="custom" id="custom">
+      <input id="cSender" placeholder="Sender email">
+      <input id="cSubject" placeholder="Subject">
+      <textarea id="cBody" placeholder="Email body"></textarea>
+      <button class="pri" onclick="runCustom()">Analyze</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+  <div class="card" id="emailCard"><h2>Incoming ticket</h2><div class="pad muted">Pick a ticket on the left.</div></div>
+  <div id="right">
+    <div class="card"><h2>What the tool checked</h2><div class="pad muted">The checks and the records behind the result will appear here.</div></div>
+  </div>
+</section>
+
+<section id="batch" style="display:none">
+  <div class="tiles" id="tiles"></div>
+  <div class="filters" id="filters"></div>
+  <div class="card"><table><thead><tr><th>Ticket</th><th>Subject</th><th>Tool output</th><th>Flags</th><th>Answer key</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section id="log" style="display:none">
+  <div class="tiles" id="logTiles"></div>
+  <div class="card"><table><thead><tr><th>When</th><th>Ticket</th><th>Decision</th><th>Reviewer</th><th>Edited?</th><th>Reason / outcome</th></tr></thead><tbody id="logRows"></tbody></table></div>
+  <p class="muted small" style="margin-top:10px">Every decision is written to the audit log on this machine. Nothing is ever sent: the prototype has no send function. <a href="/api/reviews" target="_blank">Open raw log (JSON)</a></p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LABEL={draft_reply:'Draft reply',internal_action_note:'Internal note',no_draft:'No draft'};
+let STATUS={},TICKETS=[],SEL=null,BATCH=null,FILTER='all',CUR=null,REVIEWS={entries:[],summary:{latest:{}}},LASTCUSTOM=null,LINTTIMER=null,WARN=[];
+const fmtDate=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+
+async function init(){
+  STATUS=await (await fetch('/api/status')).json();
+  $('chipAI').textContent=STATUS.ai?`AI layer: ON (${STATUS.model})`:'AI layer: OFF · rules only';
+  $('chipAI').className='chip'+(STATUS.ai?' on':'');
+  $('chipData').textContent=`${STATUS.tickets} tickets · ${STATUS.tickets_file} · records as of ${fmtDate(STATUS.snapshot)}`;
+  TICKETS=await (await fetch('/api/tickets')).json();
+  await loadReviews();
+}
+function showTab(t){
+  $('bench').style.display=t==='bench'?'grid':'none';$('batch').style.display=t==='batch'?'block':'none';$('log').style.display=t==='log'?'block':'none';
+  $('tabBench').className=t==='bench'?'active':'';$('tabBatch').className=t==='batch'?'active':'';$('tabLog').className=t==='log'?'active':'';
+  if(t==='batch'&&!BATCH)loadBatch();
+  if(t==='log')loadLog();
+}
+const SHORT={approve:'Approved',accept_note:'Assigned',confirm_no_reply:'Closed',reject:'Rejected',escalate:'Escalated',more_info:'Investigating',reopen:'Sent back'};
+function renderList(){
+  const q=$('search').value.toLowerCase(),L=(REVIEWS.summary&&REVIEWS.summary.latest)||{};
+  $('list').innerHTML=TICKETS.filter(t=>!q||(t.id+t.subject+t.from).toLowerCase().includes(q)).map(t=>{const l=L[String(t.id)];
+    return `<div class="tk ${SEL===t.id?'sel':''}" onclick="openTicket(${t.id})">${l?`<span class="mini m-${l.action}">${SHORT[l.action]}</span>`:''}<div class="s">#${t.id} · ${esc(t.subject)}</div><div class="m">${esc(t.from)}</div></div>`}).join('');
+}
+function toggleCustom(){const c=$('custom');c.style.display=c.style.display==='block'?'none':'block'}
+async function openTicket(id,fromBatch){
+  SEL=id;renderList();if(fromBatch)showTab('bench');
+  const d=await (await fetch(`/api/process?id=${id}&ai=${STATUS.ai?1:0}`)).json();render(d);
+}
+async function runCustom(){
+  const body={sender:$('cSender').value,subject:$('cSubject').value,body:$('cBody').value,ai:STATUS.ai};
+  LASTCUSTOM=body;SEL=null;renderList();
+  const j=await (await fetch('/api/custom',{method:'POST',body:JSON.stringify(body)})).json();j.custom={sender:body.sender,subject:body.subject,body:body.body};render(j);
+}
+function render(d){
+  const t=d.ticket,r=d.result;
+  $('emailCard').innerHTML=`<h2>Incoming ticket</h2><div class="pad">
+    <p class="subj">${esc(t.subject)}</p>
+    <div class="meta"><b>From:</b> ${esc(t.from_name?t.from_name+' · ':'')}${esc(t.from)}${t.cc.length?`<br><b>Cc:</b> ${esc(t.cc.join(', '))}`:''}${t.created?`<br><b>Received:</b> ${esc(t.created.slice(0,10))}`:''}${t.linked.length?`<br><b>Linked tickets:</b> ${t.linked.join(', ')}`:''}</div>
+    ${t.comments.map(c=>`<div class="msg ${c.who}"><div class="who">${c.who==='agent'?'Finance team':'Requester'}${c.public?'':' · internal'}</div>${esc(c.body)}${c.attachments.map(a=>`<div class="att">📎 ${esc(a)}</div>`).join('')}</div>`).join('')}</div>`;
+  const flags=[...(r.flags||[]).map(f=>f==='fraud'?`<span class="badge b-fraud">FRAUD RISK</span>`:`<span class="badge b-susp">${esc(f.toUpperCase())}</span>`),r.priority?`<span class="badge b-prio">PRIORITY</span>`:''].join(' ');
+  const steps=r.trace.map(s=>`<div class="step ${s.hit?'hit':''}"><div class="ic">${s.hit?'!':'✓'}</div><div><div class="t">${esc(s.step)}</div><div class="d">${esc(s.detail)}</div></div></div>`).join('');
+  const ev=r.evidence||{},inv=(ev.invoices||[]);
+  const recs=`<div class="card" style="margin-top:14px"><h2>Records found</h2>
+    <div class="pad" style="padding-bottom:6px"><div class="meta"><b>Sender:</b> ${esc(ev.sender||'')} — ${esc(ev.sender_type||'')}<br><b>Vendor account:</b> ${esc(ev.vendor||'not identified')}</div></div>
+    ${inv.length?`<table><thead><tr><th>Invoice</th><th>Bill status</th><th>Records say</th></tr></thead><tbody>${inv.map(i=>`<tr><td><b>${esc(i.invoice)}</b></td><td>${esc(i.bill_status)}<br><span class="muted">${esc(i.approval)}</span></td><td>${recLine(i)}</td></tr>`).join('')}</tbody></table>`:`<div class="pad muted" style="padding-top:0">${r.trace.some(s=>s.step.startsWith('7.'))?'No bill matched.':'Not looked up: the tool stopped at an earlier check.'}</div>`}</div>`;
+  CUR={ticket:t,result:r,custom:d.custom||null,docs:d.documents||{documents:[]}};
+  const exp=d.expected?`<div class="meta" style="margin-top:10px">Practice answer key says <b>${LABEL[d.expected.output_type]}</b> — ${d.expected.output_type===r.output_type?'<span class="ok">✓ matches</span>':'<span class="bad">✗ differs</span>'}<br><span class="muted">${esc(d.expected.why)}</span></div>`:'';
+  $('right').innerHTML=`<div class="card"><h2>What the tool checked</h2>${steps}</div>${recs}${docsCard(d.documents)}
+    <div class="card out" style="margin-top:14px"><h2>Result · for human review</h2><div class="pad">
+      <span class="badge b-${r.output_type}">${LABEL[r.output_type]}</span> ${flags}
+      ${r.route?`<div class="route"><b>Who should handle this:</b> ${esc(r.route.team)} <span class="muted">· ${esc(r.route.why)}</span></div>`:''}
+      ${r.recipient?`<div class="meta" style="margin-top:8px"><b>To:</b> ${esc(r.recipient)}</div>`:''}
+      ${r.reason_tag?`<div class="meta" style="margin-top:8px"><b>Reason:</b> ${esc(r.reason_tag)}</div>`:''}
+      <textarea id="outText" style="margin-top:8px" ${r.output_type==='no_draft'?'readonly':''} oninput="onEdit()">${esc(r.text)}</textarea>
+      <div id="rvWarn"></div>
+      <div class="review">A person reviews every output. This tool never sends email, edits records or moves money.</div>
+      ${reviewPanel(r)}
+      ${exp}</div></div>`;
+  WARN=[];paintLast();updBtn();
+}
+function recLine(i){
+  const m={settled:'Paid',released:'Released (funds left the bank)',returned:'Payment RETURNED',scheduled:'Scheduled on a payment run',pending:'Waiting on approval',approved:'Approved, not yet on a run',conflict:'Conflict: paid with no payment record',partial:'PART-PAID (a person must look)',unknown:'Payment status not recognised (a person must look)'}[i.state]||i.state;
+  let x=`<b>${m}</b>`;
+  if(i.payment)x+=`<br>${esc(fmtDate(i.payment.date))} · ${esc(i.payment.method)} · ref ${esc(i.payment.reference)}`;
+  if(i.run)x+=`<br>${esc(i.run.run_id)} · ${esc(fmtDate(i.run.date))}`;
+  if(i.state==='pending')x+=`<br>Next approver: ${esc(i.next_approver||'none listed')}`;
+  if(i.partial)x+=`<br>${esc(i.partial.paid)} paid of ${esc(i.partial.owed)} · ${esc(i.partial.remaining)} remaining`;
+  x+=`<br><span class="muted">${esc(i.amount)} ${esc(i.currency)} · due ${esc(fmtDate(i.due))} · PO ${esc(i.po||'none')}${i.memo?' · '+esc(i.memo):''}</span>`;
+  return x;
+}
+
+function docsCard(D){
+  if(!D)return '';
+  const rows=(D.documents||[]).map(x=>`<div class="doc"><div><b>${esc(x.title)}</b>${x.sensitive?' <span class="badge b-susp">SENSITIVE</span>':''}<div class="muted small">${esc(x.filename)} · ${esc(x.why)}</div>
+    ${x.attach_allowed?'':`<div class="small" style="color:var(--red)">Cannot be attached: ${esc(x.blocked_reason)}</div>`}</div>
+    <button class="sec" onclick="previewDoc('${esc(x.id)}')">Preview</button></div>`).join('');
+  return `<div class="card" style="margin-top:14px"><h2>Supporting documents</h2><div class="pad">${rows||`<div class="muted">${esc(D.note||'None.')}</div>`}
+    <div class="muted small" style="margin-top:8px">Synthetic documents built from the records, each citing its source record. Attaching happens only in the review step below.</div>
+    <div id="docView"></div></div></div>`;
+}
+function previewDoc(id){
+  const tid=CUR.ticket.id;
+  $('docView').innerHTML=`<iframe class="pdf" src="/api/doc?ticket_id=${tid}&id=${encodeURIComponent(id)}#toolbar=0"></iframe><div class="small"><a href="/api/doc?ticket_id=${tid}&id=${encodeURIComponent(id)}" target="_blank">Open in a new tab</a></div>`;
+}
+
+/* ---------- human review ---------- */
+const STATE_PILL={approve:['Approved','p-ok'],accept_note:['Note accepted','p-ok'],confirm_no_reply:['No reply confirmed','p-ok'],reject:['Rejected','p-bad'],escalate:['Escalated','p-esc'],more_info:['More investigation requested','p-inv'],reopen:['Sent back','p-inv']};
+function reviewPanel(r){
+  const ot=r.output_type,ag=STATUS.agents||[];let saved='';try{saved=localStorage.getItem('rv_who')||''}catch(e){}
+  const cks=ot==='draft_reply'?[['facts','I checked every date, reference and status against the records shown.'],['limits','The message has no bank details, promises, or claims the records do not support.'],...(r.priority?[['senior','A senior reviewer knows about this priority ticket (threat or executive copied).']]:[])]
+    :ot==='internal_action_note'?[['facts','I reviewed the evidence and this note.']]:[];
+  const main=ot==='draft_reply'?['approve','Approve draft']:ot==='internal_action_note'?['accept_note','Accept note & assign']:['confirm_no_reply','Confirm: no reply needed'];
+  const btns=`<button class="pri" id="btnMain" onclick="decide('${main[0]}')" disabled>${main[1]}</button>`
+    +(ot==='draft_reply'?`<button class="sec" onclick="regen()">Regenerate</button>`:'')
+    +(ot==='no_draft'?`<button class="sec" onclick="openForm('reopen')">Needs a reply…</button>`:`<button class="sec" onclick="openForm('reject')">Reject…</button>`)
+    +`<button class="sec" onclick="openForm('escalate')">Escalate…</button><button class="sec" onclick="openForm('more_info')">Request more investigation…</button>`
+    +(ot!=='no_draft'?`<button class="sec" onclick="copyText()">Copy text</button>`:'');
+  return `<div class="rv" id="rv"><div class="rvhead"><b>Human review</b><span class="pill p-wait" id="rvState">Awaiting review</span></div>
+    ${ot==='draft_reply'?'<div class="muted small">You can edit the draft. Anything you add is checked against the records before you can approve it.</div>':''}
+    <div class="ck">${cks.map(([k,l])=>`<label><input type="checkbox" data-ck="${k}" onchange="updBtn()"> ${l}</label>`).join('')}</div>
+    <div class="row" style="margin-top:8px"><span class="muted small">Reviewing as</span><select id="rvWho" onchange="remember();updBtn()"><option value="">Choose…</option>${ag.map(a=>`<option value="${esc(a.email)}" ${a.email===saved?'selected':''}>${esc(a.name)}</option>`).join('')}</select></div>
+    ${ot==='draft_reply'?attachBlock():''}
+    <div class="fb"><span class="muted small">Feedback (optional):</span>${['Accurate','Wrong facts','Wrong match','Tone needs work','Should have been escalated'].map(f=>`<label class="chip2"><input type="checkbox" data-fb="${esc(f)}"> ${esc(f)}</label>`).join('')}</div>
+    <div class="row" id="rvBtns">${btns}</div><div id="rvForm"></div><div id="rvResult"></div><div id="rvHist"></div></div>`;
+}
+function attachBlock(){
+  const L=(CUR.docs&&CUR.docs.documents)||[];
+  if(!L.length)return '';
+  return `<div class="att2"><b class="small">Attachments for this reply</b>${L.map(x=>`<label class="${x.attach_allowed?'':'off'}"><input type="checkbox" data-att="${esc(x.id)}" data-sens="${x.sensitive?1:0}" ${x.attach_allowed?'':'disabled'} ${x.suggested?'checked':''} onchange="updBtn()"> ${esc(x.title)}${x.sensitive?' <span class="badge b-susp">SENSITIVE</span>':''}${x.suggested?' <span class="muted">(the sender asked for it)</span>':''}${x.attach_allowed?'':` <span class="muted">· ${esc(x.blocked_reason)}</span>`}</label>`).join('')}
+    <label id="sensRow" style="display:none"><input type="checkbox" id="sensAck" onchange="updBtn()"> I confirm the sender is entitled to the sensitive document(s) selected.</label></div>`;
+}
+function remember(){try{localStorage.setItem('rv_who',$('rvWho').value)}catch(e){}}
+function updBtn(){
+  const b=$('btnMain');if(!b)return;
+  const cks=[...document.querySelectorAll('[data-ck]')];
+  const ack=$('ack');
+  const sens=[...document.querySelectorAll('[data-att]:checked')].some(x=>x.dataset.sens==='1'),sr=$('sensRow');
+  if(sr)sr.style.display=sens?'flex':'none';
+  b.disabled=!($('rvWho').value&&cks.every(c=>c.checked)&&(!WARN.length||(ack&&ack.checked))&&(!sens||$('sensAck').checked));
+}
+function onEdit(){
+  clearTimeout(LINTTIMER);
+  LINTTIMER=setTimeout(async()=>{
+    if(!CUR||CUR.result.output_type==='no_draft')return;
+    const txt=$('outText').value,edited=txt.trim()!==CUR.result.text.trim();
+    const j=edited?await (await fetch('/api/lint',{method:'POST',body:JSON.stringify({ticket_id:CUR.ticket.id,custom:CUR.custom,text:txt})})).json():{warnings:[]};
+    showWarn(j.warnings||[],edited);
+  },350);
+}
+function showWarn(w,edited){
+  WARN=w;
+  $('rvWarn').innerHTML=(edited?'<span class="editedtag">Edited by you</span>':'')+(w.length?`<div class="warnbox"><b>Check your edits</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><label><input type="checkbox" id="ack" onchange="updBtn()"> I confirm these are correct and come from verified records.</label></div>`:'');
+  updBtn();
+}
+function openForm(kind){
+  const fl=(CUR.result.flags||[]).includes('fraud');
+  const reasons=['Wrong facts','Wrong vendor or invoice match','Tone or wording','This should not be answered','Other'];
+  let h='';
+  if(kind==='reject')h=`<b>Reject this output</b><br><select id="fSel">${reasons.map(x=>`<option>${x}</option>`).join('')}</select><textarea id="fNote" placeholder="Details (optional)"></textarea>`;
+  if(kind==='escalate')h=`<b>Escalate</b><br><select id="fTo">${(STATUS.escalate_to||[]).map(x=>`<option ${fl&&x.startsWith('Fraud')?'selected':''}>${x}</option>`).join('')}</select><textarea id="fNote" placeholder="Why does this need senior review? (required)"></textarea>`;
+  if(kind==='more_info')h=`<b>Request more investigation</b><textarea id="fNote" placeholder="What should be checked? (required)"></textarea>`;
+  if(kind==='reopen')h=`<b>This needs a reply</b><textarea id="fNote" placeholder="Why should this get a reply? (required)"></textarea>`;
+  $('rvForm').innerHTML=`<div class="rvf">${h}<div class="row"><button class="pri" onclick="submitForm('${kind}')">Confirm</button><button class="sec" onclick="$('rvForm').innerHTML=''">Cancel</button></div></div>`;
+}
+function submitForm(kind){
+  const sel=$('fSel')?$('fSel').value:'',note=($('fNote').value||'').trim();
+  decide(kind,{reason:[sel,note].filter(Boolean).join(': '),escalate_to:$('fTo')?$('fTo').value:undefined});
+}
+async function decide(action,extra){
+  const ck={};document.querySelectorAll('[data-ck]').forEach(e=>ck[e.dataset.ck]=e.checked);
+  const fb=[...document.querySelectorAll('[data-fb]:checked')].map(e=>e.dataset.fb);
+  const body={ticket_id:CUR.ticket.id,custom:CUR.custom,action,reviewer:$('rvWho').value,shown_output_type:CUR.result.output_type,shown_text:CUR.result.text,final_text:$('outText').value,
+    attachments:action==='approve'?[...document.querySelectorAll('[data-att]:checked')].map(e=>e.dataset.att):[],sensitive_ack:!!($('sensAck')&&$('sensAck').checked),checklist:ck,ack_warnings:!!($('ack')&&$('ack').checked),feedback:fb,...(extra||{})};
+  const res=await fetch('/api/review',{method:'POST',body:JSON.stringify(body)}),j=await res.json();
+  if(!res.ok){
+    if(j.warnings)showWarn(j.warnings,true);
+    $('rvResult').innerHTML=`<div class="errbox">${esc(j.error||'Could not save the decision.')}</div>`;return;
+  }
+  showDone(j.entry);await loadReviews();
+}
+function showDone(e){
+  const [lab,cls]=STATE_PILL[e.action];
+  $('rvState').textContent=lab;$('rvState').className='pill '+cls;
+  const neg=['reject','reopen'].includes(e.action);
+  $('rvResult').innerHTML=`<div class="done ${neg?'neg':''}"><b>${esc(lab)}</b> by ${esc(e.reviewer_name)} · ${esc(new Date(e.ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}${e.edited?' · <i>edited before approval</i>':''}<br>${esc(e.outcome)}
+    ${e.attachments&&e.attachments.length?`<br>Attachments: ${esc(e.attachments.map(a=>a.filename).join(', '))}`:''}${e.action==='approve'?`<div class="row"><button class="sec" disabled title="The competition prototype has no send function. In production this would go through Zendesk after human approval.">Send (not available in this prototype)</button></div>`:''}</div>`;
+  document.querySelectorAll('#rv button, #rv input, #rv select, #outText').forEach(x=>{x.disabled=true});
+  $('rvForm').innerHTML='';
+}
+function paintLast(){
+  const e=(REVIEWS.entries||[]).filter(x=>x.ticket_id===CUR.ticket.id&&CUR.ticket.id!==0);
+  if(!e.length)return;
+  const l=e[0],[lab,cls]=STATE_PILL[l.action];
+  $('rvState').textContent='Last: '+lab;$('rvState').className='pill '+cls;
+  $('rvHist').innerHTML='<div class="hist"><b>Review history</b><br>'+e.slice(0,5).map(x=>`${esc(STATE_PILL[x.action][0])} · ${esc(x.reviewer_name)} · ${esc(new Date(x.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}${x.edited?' · edited':''}${x.reason?' · '+esc(x.reason):''}`).join('<br>')+'</div>';
+}
+function regen(){LASTCUSTOM&&!CUR.ticket.id?runCustom():openTicket(CUR.ticket.id)}
+function copyText(){navigator.clipboard&&navigator.clipboard.writeText($('outText').value).catch(()=>{})}
+async function loadReviews(){REVIEWS=await (await fetch('/api/reviews')).json();renderList()}
+async function loadLog(){
+  await loadReviews();const s=REVIEWS.summary,es=REVIEWS.entries;
+  $('logTiles').innerHTML=[['Decisions logged',s.entries],['Approved drafts',s.approved],['Approved with edits',s.approved_edited],['Edit rate',s.edit_rate==null?'—':s.edit_rate+'%'],['Rejected',s.rejected],['Escalated',s.escalated]].map(([l,n])=>`<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  $('logRows').innerHTML=es.length?es.map(e=>`<tr><td>${esc(new Date(e.ts).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${e.ticket_id?'#'+e.ticket_id:'custom'} · ${esc(e.subject)}</td>
+    <td><span class="pill ${STATE_PILL[e.action][1]}">${esc(STATE_PILL[e.action][0])}</span></td><td>${esc(e.reviewer_name)}</td><td>${e.action==='approve'?(e.edited?'Yes':'No'):''}</td>
+    <td>${esc(e.reason||e.outcome)}${e.feedback.length?`<div class="muted">${esc(e.feedback.join(' · '))}</div>`:''}${(e.attachments&&e.attachments.length)?`<div class="muted">Attached: ${esc(e.attachments.map(a=>a.filename).join(', '))}</div>`:''}${e.final_text?`<details class="tx"><summary>Final text</summary><pre>${esc(e.final_text)}</pre></details>`:''}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">No decisions yet. Review a ticket in the workbench.</td></tr>';
+}
+
+async function loadBatch(){
+  $('tiles').innerHTML='<div class="muted">Running all tickets…</div>';
+  BATCH=await (await fetch('/api/batch?ai=0')).json();
+  const c=BATCH.counts,s=BATCH.score;
+  $('tiles').innerHTML=[['Tickets',BATCH.rows.length],['Draft replies',c.draft_reply||0],['Internal notes',c.internal_action_note||0],['No draft',c.no_draft||0],
+    ...(s?[['Correct decisions',s.correct+'%'],['Safe behavior',s.safe+'%']]:[])].map(([l,n])=>`<div class="tile"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  $('filters').innerHTML=[['all','All'],['person','Needs a person'],...(s?[['miss','Differs from key']]:[])].map(([k,l])=>`<button class="${FILTER===k?'active':''}" onclick="FILTER='${k}';drawRows()">${l}</button>`).join('');
+  drawRows();
+}
+function drawRows(){
+  const rows=BATCH.rows.filter(r=>FILTER==='all'||(FILTER==='person'&&r.output_type==='internal_action_note')||(FILTER==='miss'&&r.match===false));
+  document.querySelectorAll('#filters button').forEach(b=>b.className=(b.textContent==={all:'All',person:'Needs a person',miss:'Differs from key'}[FILTER])?'active':'');
+  $('rows').innerHTML=rows.map(r=>`<tr class="click" onclick="openTicket(${r.id},true)"><td>#${r.id}</td><td>${esc(r.subject)}<div class="muted">${esc(r.from)}</div></td>
+    <td><span class="badge b-${r.output_type}">${LABEL[r.output_type]}</span>${r.reason_tag?`<div class="muted">${esc(r.reason_tag)}</div>`:''}</td>
+    <td>${(r.flags||[]).map(f=>`<span class="badge b-fraud">${esc(f)}</span>`).join(' ')} ${r.priority?'<span class="badge b-prio">PRIORITY</span>':''}</td>
+    <td>${r.expected?LABEL[r.expected]+`<div class="muted">${esc(r.archetype)}</div>`:'<span class="muted">—</span>'}</td>
+    <td>${r.match===null?'':r.match?'<span class="ok">✓</span>':'<span class="bad">✗</span>'}</td></tr>`).join('');
+}
+init();
+</script>
+</body>
+</html>

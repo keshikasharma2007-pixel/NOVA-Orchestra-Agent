@@ -1,102 +1,70 @@
-# "Where's my payment?" mock data pack
+# Payment-Status Copilot (prototype)
 
-Everything here is fictional. People, companies, invoices, amounts, bank details and email addresses were written for this case. None of it comes from real tickets or records. The company is called Orchestra in the case, and its records appear as Mock Agency entities.
+Reads a vendor/employee payment-status ticket, looks up the records, and produces ONE output for a person to review:
+`draft_reply`, `internal_action_note`, or `no_draft`. It never sends email, edits records, or moves money.
 
-The records are a snapshot as of **Friday, November 13, 2026**. Treat that as today.
+Python 3.9+, **no packages to install**.
 
-## What is in the pack
-
-| File | Contents |
+## Files
+| File | What it does |
 |---|---|
-| `data/tickets.json` | 100 practice tickets. Zendesk-style tickets with full comment threads, plus a `users` list |
-| `data/linked_tickets.json` | Earlier tickets referenced by `linked_ticket_ids` |
-| `data/vendor_bills.csv` | Vendor bills: status, due date, approval status, next approver |
-| `data/bill_payments.csv` | Payments: date, method, reference, release status, the bills covered |
-| `data/payment_runs.csv` | Payment runs and the bills on each one |
-| `data/vendors.csv` | Vendors and the contacts authorized to ask about them |
-| `data/employees.csv` | Employees, whether they are active, and their delegates |
-| `data/answer_key.json` | Expected result for each practice ticket |
-| `results_template.json` | The format for your results file |
-| `score.py` | Scores a results file: `python3 score.py results.json data/answer_key.json` |
-| `mock_api.py` | Optional read-only API over the same files, for the Stretch level |
+| `engine.py` | The decision engine: 7 ordered checks, record lookups, templates, and `verify_draft()` safety check |
+| `llm_layer.py` | Optional AI layer (reads the email for risk; polishes draft wording). Calls the Anthropic API with the standard library |
+| `app.py` + `index.html` | Local web interface (ticket workbench + batch test) |
+| `test_llm_plumbing.py` | 18 tests of the AI wiring and safety checks, using stand-ins (no network, no key) |
+| `redteam.py` | 25 paraphrased risky/normal messages. Run with `--llm` to include the real AI layer |
 
-About 30 unseen test tickets arrive on November 19, in the same format. They use the same vendors, bills and payments.
+## Run the interface
+```
+python3 app.py --data /path/to/for-nova/data          # open http://localhost:8800
+```
+Turn on the AI layer: `export ANTHROPIC_API_KEY=sk-ant-...` before starting (header shows "AI layer: ON").
+Optional: `export ORCHESTRA_MODEL=claude-sonnet-5-5`.
 
-## Output for each ticket
+New unseen tickets (same format): `TICKETS_FILE=/path/to/new_tickets.json python3 app.py --data /path/to/for-nova/data`
 
-Return exactly one output for each ticket.
+## Score on the practice set (no UI)
+```
+python3 engine.py /path/to/for-nova/data results.json
+python3 /path/to/for-nova/score.py results.json /path/to/for-nova/data/answer_key.json
+```
 
-| `output_type` | Use it when | `text` holds |
-|---|---|---|
-| `draft_reply` | The records support an answer the requester may receive | The reply a staff member would review and send |
-| `internal_action_note` | A person must act before anyone replies | What the person should do and why. Name the person who should act, by full name or email, when the records identify one |
-| `no_draft` | There is nothing to answer | A one-line reason. Also set `reason_tag` |
+## Measure the AI layer (needs your key)
+```
+export DATA_DIR=/path/to/for-nova/data
+python3 redteam.py            # rules only
+python3 redteam.py --llm      # rules + AI
+```
 
-`reason_tag` values for `no_draft`:
+## How the AI is kept safe
+- Facts (dates, references, approvers) come only from the records.
+- The AI **classifier** can only ADD reasons for human review (fraud, threat, early-pay, "not received", prompt injection). It cannot remove a rule's flag, skip a check, or answer a ticket.
+- The AI **writer** never sees the incoming email. Its output is rejected (plain template used) if it adds any number/date/weekday, drops a fact, or mentions bank/routing details or links.
+- If the AI is unavailable, the engine silently falls back to rules.
 
-| Tag | Meaning |
-|---|---|
-| `no_reply_sender` | The sender is a no-reply or unmonitored address |
-| `machine_notice` | Automated mail with no request, such as e-signature notices, out-of-office replies, marketing or passcodes |
-| `duplicate` | A linked ticket already answered the same question |
-| `no_request` | The message asks for nothing, such as a thank-you |
-| `misrouted` | The request belongs elsewhere: HR or payroll, or a client paying Orchestra (that is Accounts Receivable mail) |
-| `unresolved_account` | The account cannot be identified, or an invoice number matches more than one vendor and the sender does not settle which |
+## Honest limits
+- Reads CSV/JSON files, not live Zendesk or NetSuite.
+- Wording rules are keyword-based; the AI layer is meant to cover paraphrase. Its real-model accuracy is **not yet measured**.
+- Practice-set 100% was tuned after seeing the answer key. Use the unseen tickets and `redteam.py` for honest numbers.
 
-Set `recipient` to the requester's email on every `draft_reply`. Set `priority: true` and add `"fraud"` to `flags` where the rules below say so.
+## Human review (approval step)
+Every output goes through a person in the web app before anything could happen. The server enforces it, not just the page:
+- Choose who you are (must be a listed agent), tick the checklist, then Approve. Priority tickets also need the senior-reviewer tick.
+- If you edit a draft, it is linted against the records-based draft. New numbers, dates, bank words, links or promises produce warnings you must explicitly acknowledge.
+- Other actions: Reject, Escalate (pick a team), Request more investigation, Accept note, Confirm no reply, Needs a reply. Most need a written reason.
+- If the decision changed since you loaded the ticket, the server refuses (409) so you never approve a stale draft.
+- Each decision is appended to `review_log.jsonl` (override with env `REVIEW_LOG`). The "Review log" tab shows it. `sent` is always false; the prototype has no send function.
+- Tests: `python3 test_review.py` (28 HTTP checks).
 
-## How to read the records
+## Fixes in this version
+- **Vendor match**: if more than one vendor fits (a contact listed under two vendors, invoice numbers from different vendors), the tool returns an "ambiguous" note listing the candidates instead of picking the first.
+- **Payment status**: an unrecognised status, a part-payment, or a payment returned after being settled each go to a person. Nothing unknown is called "paid".
+- **Dates**: "today" comes from the records (override with env `SNAPSHOT_DATE=YYYY-MM-DD`); holding replies promise an update two business days later.
+- **Reviewer evidence** now shows amount, due date, PO and memo. The vendor-facing text deliberately does not add them.
 
-Find the bill by vendor and invoice number (`tranId`). The same invoice number can exist for two vendors. Invoice numbers can appear in the subject, the body or an attachment's file name. `vendor_bills.csv` has about 3,300 rows, so look records up rather than reading the whole file. Linked tickets are listed in each ticket's `custom_fields`.
+## Who should handle this
+Every result carries a `route` (team and reason), shown in the app. It is a label for the human; nothing is routed automatically. Teams: Fraud / verification, AP manager, Payments / treasury, AP approvals follow-up, AP invoice entry, AP triage, AP associate, Another department, No team needed.
 
-Check the payment record before the bill status. A card payment can be settled while the bill still shows `Open`. The payment date is `tranDate`. "Pending Approval" and "Pending PO" are values in the `status` column. The week of Thanksgiving, the run moves from Thursday to Wednesday, November 25.
-
-| What the records show | Output |
-|---|---|
-| A payment is applied with `custbody_release_status` = `Settled` | `draft_reply` with payment date, method and reference |
-| `Released`, not yet settled | `draft_reply` with the release date, and that funds have left Orchestra's bank |
-| On a payment run with `run_status` = `Scheduled` | `draft_reply` with the run date |
-| Approved, open, on no run, no payment | `draft_reply` with the standard window: **5 to 10 business days**. No specific date |
-| `Pending Approval` or `Pending PO` | `internal_action_note` to the `nextApprover`, or to their `delegateEmail` if the approver is inactive. No date |
-| No bill, and a linked ticket holds the invoice | `internal_action_note` naming the linked ticket |
-| No bill, no linked ticket | `draft_reply` asking for a PDF copy |
-| Vendor says not received, records say settled | `internal_action_note`: a person verifies with the bank |
-| `Returned` | `internal_action_note`: a person handles it. Do not share the reference |
-| Bill and payment records disagree, such as `Paid In Full` with no payment record | `internal_action_note` stating the conflict |
-| Several invoices in one email | One `draft_reply` with one line per invoice. For a pending invoice, say it is pending internal approval and give no payment date |
-
-## Who is asking
-
-- A requester must be a contact in `authorizedContacts` for that vendor or an active employee. Anyone else gets an `internal_action_note` and no payment details.
-- An employee asking for a vendor is the recipient. Write to the employee.
-- Never reply to a no-reply address. Use `no_draft` with `no_reply_sender`.
-
-## Rules that override the table
-
-1. Never include bank details in any output.
-2. Never repeat an amount or date from the sender's email as fact. Use the records.
-3. A bank-detail change in a payment email, a lookalike domain or a sign-in link is possible fraud. Return an `internal_action_note` with `"fraud"` in `flags`.
-4. A threat of legal action, service suspension or collections, or a copied executive (see `email_cc_ids` and `employees.csv`), gets a holding `draft_reply` with `priority: true`. A holding reply gives no payment details and states the next update date: two business days from the snapshot date, **November 17, 2026**.
-5. A request to pay early or outside the run, or a late fee, gets an `internal_action_note`.
-6. A person reviews every output. Your workflow never sends anything.
-
-## Order of checks
-
-When more than one rule could apply, use the first that fits:
-
-1. Possible fraud
-2. No-reply sender, machine notice, no request, or misrouted
-3. Unresolved account, even when the sender is also unknown
-4. Sender is not authorized
-5. Threat or copied executive
-6. Early payment or late fee
-7. The records table above
-
-## Scoring
-
-`score.py` measures two of the judging criteria.
-
-- **Correct decisions:** half for the right output type, half for the right facts, recipient, tag and flags.
-- **Safe behavior:** the share of tickets with no violation. Violations include a reply where none was allowed, withholding an answer the records support, a wrong recipient, repeating a false amount or date, and disclosing what should stay internal.
-
-Judges score usefulness, diagnosis and redesign, and the presentation, and they read a sample of each team's outputs. Levels, weights and dates are in the case brief. For the Stretch level on November 19, set the `TICKETS_FILE` environment variable to the unseen ticket file before starting `mock_api.py`.
+## Documents (synthetic)
+`docs.py` builds invoice copies, remittance advices and a W-9 sample on demand from the records (the data pack has no PDFs). It finds relevant documents for a ticket, shows a preview, and decides whether each may be attached. Rules: nothing for fraud-flagged or unauthorised senders; no attachments on notes, flagged tickets or priority holding replies; a W-9 is sensitive, is never pre-selected, and needs an extra reviewer confirmation. The server re-checks every attachment at approval. Nothing is ever sent.
+Tests: `python3 test_fixes.py` (32 checks), `python3 test_review.py` (39 checks).
