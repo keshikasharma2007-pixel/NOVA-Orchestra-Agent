@@ -6,16 +6,7 @@ Maestro is an accounts payable (AP) prototype that helps staff answer vendors wh
 
 ## Demo video
 
-*Demo recording to be added.*
-
-<!--
-Save the downloaded recording as docs/maestro-demo.mp4 in this repository.
-Replace the placeholder above with the following line:
-
-[Watch the Maestro demo](docs/maestro-demo.mp4)
-
-If you upload the recording as a GitHub Release asset instead, use the asset URL as the link target.
--->
+https://drive.google.com/file/d/1_DEvyIRkoSuGL1WeuqLlLl-00fqEjuvg/view?usp=sharing 
 
 ## Why we built it
 
