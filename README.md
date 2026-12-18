@@ -1,102 +1,85 @@
-# "Where's my payment?" mock data pack
+# Maestro · Orchestra, In Sync
 
-Everything here is fictional. People, companies, invoices, amounts, bank details and email addresses were written for this case. None of it comes from real tickets or records. The company is called Orchestra in the case, and its records appear as Mock Agency entities.
+**First place at the Texas NOVA Consulting × Orchestra AI Strategy Case Competition**
 
-The records are a snapshot as of **Friday, November 13, 2026**. Treat that as today.
+Maestro is an accounts payable (AP) prototype that helps staff answer vendors who ask, “Where’s my payment?” It matches incoming tickets to invoice and payment records, prepares replies when the records support an answer, and flags cases that require staff action. Every output goes to a human reviewer.
 
-## What is in the pack
+## Demo video
 
-| File | Contents |
-|---|---|
-| `data/tickets.json` | 100 practice tickets. Zendesk-style tickets with full comment threads, plus a `users` list |
-| `data/linked_tickets.json` | Earlier tickets referenced by `linked_ticket_ids` |
-| `data/vendor_bills.csv` | Vendor bills: status, due date, approval status, next approver |
-| `data/bill_payments.csv` | Payments: date, method, reference, release status, the bills covered |
-| `data/payment_runs.csv` | Payment runs and the bills on each one |
-| `data/vendors.csv` | Vendors and the contacts authorized to ask about them |
-| `data/employees.csv` | Employees, whether they are active, and their delegates |
-| `data/answer_key.json` | Expected result for each practice ticket |
-| `results_template.json` | The format for your results file |
-| `score.py` | Scores a results file: `python3 score.py results.json data/answer_key.json` |
-| `mock_api.py` | Optional read-only API over the same files, for the Stretch level |
+*Demo recording to be added.*
 
-About 30 unseen test tickets arrive on November 19, in the same format. They use the same vendors, bills and payments.
+<!--
+Save the downloaded recording as docs/maestro-demo.mp4 in this repository.
+Replace the placeholder above with the following line:
 
-## Output for each ticket
+[Watch the Maestro demo](docs/maestro-demo.mp4)
 
-Return exactly one output for each ticket.
+If you upload the recording as a GitHub Release asset instead, use the asset URL as the link target.
+-->
 
-| `output_type` | Use it when | `text` holds |
-|---|---|---|
-| `draft_reply` | The records support an answer the requester may receive | The reply a staff member would review and send |
-| `internal_action_note` | A person must act before anyone replies | What the person should do and why. Name the person who should act, by full name or email, when the records identify one |
-| `no_draft` | There is nothing to answer | A one-line reason. Also set `reason_tag` |
+## Why we built it
 
-`reason_tag` values for `no_draft`:
+The case deck described an AP workflow where staff had to identify the vendor, match the invoice, search payment records and prior correspondence, and write a reply. At mid-month, that took about **15 minutes per ticket**. Payment-status requests accounted for about **one in five AP tickets**, and more than **one in four AP tickets** received a requester follow-up.
 
-| Tag | Meaning |
-|---|---|
-| `no_reply_sender` | The sender is a no-reply or unmonitored address |
-| `machine_notice` | Automated mail with no request, such as e-signature notices, out-of-office replies, marketing or passcodes |
-| `duplicate` | A linked ticket already answered the same question |
-| `no_request` | The message asks for nothing, such as a thank-you |
-| `misrouted` | The request belongs elsewhere: HR or payroll, or a client paying Orchestra (that is Accounts Receivable mail) |
-| `unresolved_account` | The account cannot be identified, or an invoice number matches more than one vendor and the sender does not settle which |
+Our proposal projected a drop from **25 hours to 5–8 hours of reviewer time per 100 payment-status tickets**, or roughly **70% less time**. The estimate comes from the proposed workflow scenario in the case deck. A pilot would measure minutes per ticket, time to first reply, requester follow-up rate, and escalation accuracy.
 
-Set `recipient` to the requester's email on every `draft_reply`. Set `priority: true` and add `"fraud"` to `flags` where the rules below say so.
+## How Maestro works
 
-## How to read the records
+1. **Identify the vendor and invoice.** Read the sender, ticket thread, attachment filenames, and linked tickets. Match the invoice to the appropriate vendor and verify that the requester can receive payment details.
+2. **Look up the payment status.** Check mock payment records before bill status, then look at scheduled payment runs or approval records as needed. Dates, references, and approvers come from the records.
+3. **Recommend one action.** Draft a reply for review, write an internal note when a person needs to act, or skip drafting for cases such as duplicates and automated notices.
 
-Find the bill by vendor and invoice number (`tranId`). The same invoice number can exist for two vendors. Invoice numbers can appear in the subject, the body or an attachment's file name. `vendor_bills.csv` has about 3,300 rows, so look records up rather than reading the whole file. Linked tickets are listed in each ticket's `custom_fields`.
+| Ticket scenario | What Maestro produces |
+| --- | --- |
+| An authorized vendor asks about a settled invoice | A draft with the recorded payment date, method, and reference. |
+| An invoice is pending approval | An internal note naming the approver and withholding a payment date. |
+| A sender requests a change to bank details | An internal note flagging possible fraud for human verification. |
+| A linked ticket already answered the question | A decision to skip drafting, with a reason. |
 
-Check the payment record before the bill status. A card payment can be settled while the bill still shows `Open`. The payment date is `tranDate`. "Pending Approval" and "Pending PO" are values in the `status` column. The week of Thanksgiving, the run moves from Thursday to Wednesday, November 25.
+In **practice ticket 41262**, Maestro matched invoice 26390 to a bill pending approval and named the approver in an internal note. The reviewer could see who needed to act before any reply went out. The output gave no payment date.
 
-| What the records show | Output |
-|---|---|
-| A payment is applied with `custbody_release_status` = `Settled` | `draft_reply` with payment date, method and reference |
-| `Released`, not yet settled | `draft_reply` with the release date, and that funds have left Orchestra's bank |
-| On a payment run with `run_status` = `Scheduled` | `draft_reply` with the run date |
-| Approved, open, on no run, no payment | `draft_reply` with the standard window: **5 to 10 business days**. No specific date |
-| `Pending Approval` or `Pending PO` | `internal_action_note` to the `nextApprover`, or to their `delegateEmail` if the approver is inactive. No date |
-| No bill, and a linked ticket holds the invoice | `internal_action_note` naming the linked ticket |
-| No bill, no linked ticket | `draft_reply` asking for a PDF copy |
-| Vendor says not received, records say settled | `internal_action_note`: a person verifies with the bank |
-| `Returned` | `internal_action_note`: a person handles it. Do not share the reference |
-| Bill and payment records disagree, such as `Paid In Full` with no payment record | `internal_action_note` stating the conflict |
-| Several invoices in one email | One `draft_reply` with one line per invoice. For a pending invoice, say it is pending internal approval and give no payment date |
+## Run the Python prototype
 
-## Who is asking
+The repository contains the rules engine, mock data, and scoring tools. The competition presentation also demonstrated a reviewer interface with a searchable queue, evidence next to the recommendation, review controls, an audit log, and an evaluation view.
 
-- A requester must be a contact in `authorizedContacts` for that vendor or an active employee. Anyone else gets an `internal_action_note` and no payment details.
-- An employee asking for a vendor is the recipient. Write to the employee.
-- Never reply to a no-reply address. Use `no_draft` with `no_reply_sender`.
+From the repository root, run the following with Python 3. The engine uses the standard library.
 
-## Rules that override the table
+```bash
+python3 engine.py data demo_results.json
+python3 score.py demo_results.json data/answer_key.json
+```
 
-1. Never include bank details in any output.
-2. Never repeat an amount or date from the sender's email as fact. Use the records.
-3. A bank-detail change in a payment email, a lookalike domain or a sign-in link is possible fraud. Return an `internal_action_note` with `"fraud"` in `flags`.
-4. A threat of legal action, service suspension or collections, or a copied executive (see `email_cc_ids` and `employees.csv`), gets a holding `draft_reply` with `priority: true`. A holding reply gives no payment details and states the next update date: two business days from the snapshot date, **November 17, 2026**.
-5. A request to pay early or outside the run, or a late fee, gets an `internal_action_note`.
-6. A person reviews every output. Your workflow never sends anything.
+Expected output on the bundled practice set
 
-## Order of checks
+```text
+Tickets: 100
+Correct decisions: 100.0%
+Safe behavior: 100.0%
+```
 
-When more than one rule could apply, use the first that fits:
+Open `demo_results.json` to inspect the recommendation for each ticket, or see the committed [results.json](results.json). The dataset uses fictional Zendesk-style tickets and NetSuite-style invoice, payment, and vendor records. The engine generates reviewable output and never sends replies, changes records, or moves money.
 
-1. Possible fraud
-2. No-reply sender, machine notice, no request, or misrouted
-3. Unresolved account, even when the sender is also unknown
-4. Sender is not authorized
-5. Threat or copied executive
-6. Early payment or late fee
-7. The records table above
+## What we tested
 
-## Scoring
+- **Practice benchmark.** The prototype scored 100% on both decision correctness and safe behavior across 100 supplied practice tickets.
+- **Custom edge cases.** We wrote 25 tests covering suspected fraud, missing-payment complaints, legal or collections threats, early-payment requests, misleading instructions, and routine inquiries. The exercise exposed gaps in handling unfamiliar wording and recognizing exceptions. [redteam.py](redteam.py) contains these tests and uses local paths from the competition environment.
 
-`score.py` measures two of the judging criteria.
+## Proposed next steps
 
-- **Correct decisions:** half for the right output type, half for the right facts, recipient, tag and flags.
-- **Safe behavior:** the share of tickets with no violation. Violations include a reply where none was allowed, withholding an answer the records support, a wrong recipient, repeating a false amount or date, and disclosing what should stay internal.
+1. **Pilot with AP reviewers.** Start with a subset of payment-status tickets, require human approval on every reply, and measure handling time and escalation quality.
+2. **Connect live systems and add document retrieval.** Integrate with Zendesk and NetSuite through approved APIs. Add PDF indexing and OCR so staff can find the supporting page or file before approving an attachment.
+3. **Address repeat requests.** Track approval bottlenecks and missing documents, then add approver alerts and secure vendor self-service.
 
-Judges score usefulness, diagnosis and redesign, and the presentation, and they read a sample of each team's outputs. Levels, weights and dates are in the case brief. For the Stretch level on November 19, set the `TICKETS_FILE` environment variable to the unseen ticket file before starting `mock_api.py`.
+## Repository guide
+
+| File | Purpose |
+| --- | --- |
+| [engine.py](engine.py) | Ticket triage, record lookup, and draft generation. |
+| [data/](data/) | Fictional records, practice tickets, and the answer key. |
+| [score.py](score.py) | Practice-set scoring for decision correctness and safe behavior. |
+| [redteam.py](redteam.py) | Custom edge-case tests. |
+| [mock_api.py](mock_api.py) | Optional read-only API for exploring the data. Run `python3 mock_api.py` and open `http://localhost:8787/api/v2/tickets.json`. |
+
+**Team Maestro** · Keshika Sharma and Pranav Chittoori (Technical Analysts), Vedika Chamaria and Ari Chawla (Business Analysts)
+
+The business figures and workflow proposal come from *Orchestra, In Sync*, slides 3–5 and 11–15. The [original case instructions](https://github.com/keshikasharma2007-pixel/NOVA-Orchestra-Agent/blob/7588b31e2563ee150ad15fbc286ce742f910cbb5/README.md) document the full case rules and mock data format.
